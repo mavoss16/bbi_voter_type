@@ -12,6 +12,8 @@
 districtRows = FileAttachment("data/districts.json").json()
 legislators = FileAttachment("data/legislators.json").json()
 voterTypeText = FileAttachment("data/voter_type_text.json").json()
+// The election year shown (app_year in global.R)
+year = (await FileAttachment("data/election.json").json()).year
 boundaries = FileAttachment("data/house_districts.geojson").json()
 turf = require("@turf/turf@7.2.0")
 
@@ -374,13 +376,16 @@ viewof choice = {
 {
   if (!choice) return htl.html`<div></div>`;
 
-  const d = districtRows.find(r => r.district_num === choice.district && r.party === choice.party);
+  // Registration reports count Libertarians as Other in years the party lacks
+  // major-party status (2022, 2025-), so there are no Lib rows then
+  const party = districtRows.some(r => r.party === choice.party) ? choice.party : "Other";
+  const d = districtRows.find(r => r.district_num === choice.district && r.party === party);
   const typeText = voterTypeText.find(t => t.voter_classification === d.voter_classification);
   const gradeClass = `grade-${d.grade.toLowerCase().replace("+", "-plus")}`;
   const uncontested = d.gen_margin_category === "Uncontested";
   const electionText = uncontested
-    ? `In November 2024, ${d.first_vote_cand} ran unopposed for your Iowa House seat.`
-    : `In your Iowa House district's November 2024 election, ${d.first_vote_cand} won with a margin of ${percent(d.margin)}.`;
+    ? `In November ${year}, ${d.first_vote_cand} ran unopposed for your Iowa House seat.`
+    : `In your Iowa House district's November ${year} election, ${d.first_vote_cand} won with a margin of ${percent(d.margin)}.`;
 
   const changeAnswers = htl.html`<a href="#" class="change-answers">${icon("arrow-left")} Change my answers</a>`;
   changeAnswers.addEventListener("click", event => {
@@ -407,9 +412,9 @@ viewof choice = {
     <div class="results-columns">
       <div class="vote-path">
         <div class="path-heading">Your two chances to make a difference</div>
-        ${pathCard("Primary · June 2024", primaryStep(d))}
+        ${pathCard(`Primary · June ${year}`, primaryStep(d))}
         <div class="path-arrow">${icon("arrow-down")}</div>
-        ${pathCard("General · November 2024", generalStep(d))}
+        ${pathCard(`General · November ${year}`, generalStep(d))}
       </div>
       <div class="card dial-card">
         <div class="card-body">

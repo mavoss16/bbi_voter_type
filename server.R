@@ -10,9 +10,10 @@ library(sf)
 
 
 house_boundaries <- st_read("data/district_boundaries/Plan2_House.shp")
-# The data holds every year and chamber; the app shows the 2024 House for now
+# The data holds every year and chamber; the app shows the House in app_year
+# (set in global.R)
 district_data <- read_rds("data/voter_district_data.rds") |>
-  filter(year == 2024, chamber == "House")
+  filter(year == app_year, chamber == "House")
 voter_type_text <- read_csv("data/voter_type_text.csv")
 
 legislators <- read_csv("data/house_legislators.csv") |>
@@ -343,10 +344,14 @@ function(input, output, session) {
   
   selected_data <- reactive({
     req(submitted()$party)
+    party <- submitted()$party
+    # Registration reports count Libertarians as Other in years the party
+    # lacks major-party status (2022, 2025-), so there are no Lib rows then
+    if(!party %in% district_data$party) party <- "Other"
     district_data |>
       filter(
         district_num == selected_district(),
-        party == submitted()$party
+        party == !!party
       )
   })
   
@@ -362,10 +367,10 @@ function(input, output, session) {
     grade_class <- paste0("grade-", tolower(sub("+", "-plus", data$grade, fixed = TRUE)))
 
     election_text <- if(data$gen_margin_category == "Uncontested"){
-      paste0("In November 2024, ", data$first_vote_cand, " ran unopposed for your Iowa House seat.")
+      paste0("In November ", app_year, ", ", data$first_vote_cand, " ran unopposed for your Iowa House seat.")
     } else{
       paste0(
-        "In your Iowa House district's November 2024 election, ", data$first_vote_cand,
+        "In your Iowa House district's November ", app_year, " election, ", data$first_vote_cand,
         " won with a margin of ", percent(data$margin), "."
       )
     }
@@ -406,9 +411,9 @@ function(input, output, session) {
   output$vote_path <- renderUI({
     tagList(
       div(class = "path-heading", "Your two chances to make a difference"),
-      path_card("Primary · June 2024", primary_step(selected_data())),
+      path_card(paste("Primary · June", app_year), primary_step(selected_data())),
       div(class = "path-arrow", icon("arrow-down")),
-      path_card("General · November 2024", general_step(selected_data()))
+      path_card(paste("General · November", app_year), general_step(selected_data()))
     )
   })
 

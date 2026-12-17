@@ -8,13 +8,18 @@ library(dplyr)
 library(sf)
 library(jsonlite)
 
+source("global.R") # app_year
+
 out_dir <- "static/data"
 dir.create(out_dir, showWarnings = FALSE)
 
-# District results: only the columns the page uses, for the 2024 House like
+# The election year, for the page's labels
+write_json(list(year = app_year), file.path(out_dir, "election.json"), auto_unbox = TRUE)
+
+# District results: only the columns the page uses, for the app_year House like
 # the Shiny app. Margins are kept unrounded so the page rounds them the same way.
 read_rds("data/voter_district_data.rds") |>
-  filter(year == 2024, chamber == "House") |>
+  filter(year == app_year, chamber == "House") |>
   transmute(
     district_num, party, voter_classification, grade,
     gen_margin_category = as.character(gen_margin_category),
