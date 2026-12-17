@@ -2,6 +2,15 @@
   font-family: Arial;
 }
 
+/* Text tones. Use only these three for text:
+   strong for headings and body paragraphs, soft for supporting one-liners,
+   muted for labels and metadata. */
+:root {
+  --text-strong: #1d1f21;
+  --text-soft: #495057;
+  --text-muted: #6c757d;
+}
+
 /* Constant size for iframe embedding: the app fills the iframe's height
    (designed for ~800px) and scrolls inside #app_frame rather than growing
    the page, so the embedding site never needs to resize the iframe */
@@ -75,7 +84,7 @@ body {
   gap: 12px;
   background: rgba(255, 255, 255, 0.8);
   border-radius: 8px;
-  color: #495057;
+  color: var(--text-soft);
   font-weight: bold;
 }
 
@@ -110,7 +119,7 @@ body.geocoding #inputs_loading {
 
 .input-hint {
   display: block;
-  color: #6c757d;
+  color: var(--text-muted);
   margin-top: -8px;
 }
 
@@ -135,7 +144,7 @@ body.geocoding #inputs_loading {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #6c757d;
+  color: var(--text-muted);
   margin: 18px 0 10px;
 }
 
@@ -214,16 +223,12 @@ body.geocoding #inputs_loading {
 
 .results-context {
   font-size: 14px;
-  color: #6c757d;
+  color: var(--text-muted);
 }
 
 .results-tagline {
   font-size: 17px;
-  color: #495057;
-}
-
-.results-explanation {
-  color: #495057;
+  color: var(--text-soft);
 }
 
 /* Grade colors, from vivid purple (A+, a competitive "purple district")
@@ -262,7 +267,7 @@ body.geocoding #inputs_loading {
 .dial-title {
   font-size: 18px;
   font-weight: bold;
-  color: #212529;
+  color: var(--text-strong);
 }
 
 .path-heading {
@@ -305,7 +310,7 @@ body.geocoding #inputs_loading {
 
 .path-label {
   font-size: 13px;
-  color: #6c757d;
+  color: var(--text-muted);
 }
 
 .path-title {
@@ -313,11 +318,11 @@ body.geocoding #inputs_loading {
 }
 
 .path-pass .path-title { color: #3C3489; }
-.path-fail .path-title { color: #444441; }
+.path-fail .path-title { color: var(--text-strong); }
 
 .path-detail {
   font-size: 14px;
-  color: #495057;
+  color: var(--text-soft);
 }
 
 .path-arrow {
@@ -355,7 +360,7 @@ body.geocoding #inputs_loading {
 .dial-threshold-label,
 .dial-end-label {
   font-size: 12px;
-  fill: #6c757d;
+  fill: var(--text-muted);
 }
 
 .dial-needle {
@@ -376,7 +381,7 @@ body.geocoding #inputs_loading {
 }
 
 .dial-zone {
-  color: #6c757d;
+  color: var(--text-muted);
 }
 
 /* Static page additions */
@@ -414,7 +419,7 @@ body.geocoding #inputs_loading {
   max-width: 640px;
   margin: 12px auto 0;
   font-size: 12px;
-  color: #6c757d;
+  color: var(--text-muted);
   text-align: center;
 }
 
@@ -427,7 +432,7 @@ body {
 }
 
 body {
-  color: #1d1f21;
+  color: var(--text-strong);
 }
 
 /* Quarto's headings are larger, semi-bold and have a top margin */
@@ -486,7 +491,7 @@ a,
   padding: 11.25px 30px 11.25px 12px;
   font-size: 15px;
   font-weight: 500;
-  color: #1d1f21;
+  color: var(--text-strong);
   background-color: #f8f8f8;
   border: 1px solid #f8f8f8;
   border-radius: 3px;
